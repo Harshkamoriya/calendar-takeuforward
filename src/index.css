@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased text-slate-900 bg-slate-50;
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+  
+  .glass-dark {
+    background: rgba(15, 23, 42, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .mesh-gradient {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -20;
+    background-color: #ffffff;
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(215,100%,98%,1) 0, transparent 50%), 
+      radial-gradient(at 50% 0%, hsla(220,100%,96%,1) 0, transparent 50%), 
+      radial-gradient(at 100% 0%, hsla(250,100%,98%,1) 0, transparent 50%), 
+      radial-gradient(at 50% 50%, hsla(215,100%,99%,1) 0, transparent 50%);
+  }
+
+  .bento-tile {
+    @apply rounded-[2.5rem] p-8 glass transition-all duration-700 hover:shadow-[0_20px_50px_rgba(8,_112,_184,_0.05)] border border-white/80;
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-blue-600 via-purple-500 to-indigo-600 bg-clip-text text-transparent;
+  }
+  
+  .pinned-glow {
+    box-shadow: 0 0 25px rgba(250, 204, 21, 0.4), inset 0 0 10px rgba(250, 204, 21, 0.1);
+    border: 2px solid rgba(250, 204, 21, 0.5) !important;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+  }
+}
+
+@layer components {
+  .calendar-cell {
+    @apply transition-all duration-500 ease-out relative flex items-center justify-center;
+  }
+
+  .calendar-cell:hover {
+    @apply transform -translate-y-1 shadow-2xl;
+  }
+
+  .calendar-cell:active {
+    @apply scale-90 transition-all duration-75;
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(2deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.animate-float {
+  animation: float 10s ease-in-out infinite;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
